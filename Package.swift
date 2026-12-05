@@ -6,10 +6,17 @@ let package = Package(
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "Inset", targets: ["Inset"])],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/vector", branch: "main")
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/vector", branch: "main"),
     ],
     targets: [
-        .target(name: "Inset", dependencies: [.product(name: "Vector", package: "vector")]),
+        .target(
+            name: "Inset",
+            dependencies: [
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Vector", package: "vector"),
+            ]
+        ),
         .testTarget(name: "Inset Tests", dependencies: [.target(name: "Inset")]),
     ],
     swiftLanguageModes: [.v6]
