@@ -64,6 +64,6 @@ extension Inset where Scalar: SignedNumeric {
 extension Inset {
 
     public subscript(axis: Int) -> (lower: Scalar, upper: Scalar) {
-        (lower[axis], upper[axis])
+        (lower[Ordinal(UInt(axis))], upper[Ordinal(UInt(axis))])
     }
 }
