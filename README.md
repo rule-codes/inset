@@ -1,6 +1,6 @@
 # inset
 
-Use this package to store an amount at each boundary of each axis of an N-dimensional region, such as padding, margins, safe areas or tolerances. It holds only the amounts and never applies them to a region. Start from `Inset<N, Scalar>`. Its two boundaries are `Vector<N, Scalar>` values from swift-vector, which this package re-exports. Use swift-geometry instead when you want to shrink or grow a box by an inset. It names the two-dimensional case Geometry.Insets and applies it there.
+Use this package to store an amount at each boundary of each axis of an N-dimensional region, such as padding, margins, safe areas or tolerances. It holds only the amounts and never applies them to a region. Start from `Inset<N, Scalar>`. Its two boundaries are `Vector<N, Scalar>` values from vector, which this package re-exports. Use geometry instead when you want to shrink or grow a box by an inset. It names the two-dimensional case Geometry.Insets and applies it there.
 
 ## Laws
 
