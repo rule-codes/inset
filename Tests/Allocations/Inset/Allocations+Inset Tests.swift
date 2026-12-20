@@ -16,6 +16,9 @@
             Self.record("Inset.init(symmetric:)", expected: 0) {
                 Benchmark.consume(Inset<2, Swift.Double>(symmetric: Vector(x: 1, y: 2)))
             }
+            Self.record("Inset.init(lower: Vector<N, Scalar>, upper: Vector<N, Scalar>)", expected: 0) {
+                Benchmark.consume(Inset<2, Swift.Double>(lower: Vector(x: 1, y: 2), upper: Vector(x: 3, y: 4)))
+            }
             Self.record("Inset.init(lower:upper:)", expected: 0) {
                 Benchmark.consume(Inset<1, Swift.Double>(lower: 1, upper: 2))
                 Benchmark.consume(Inset<2, Swift.Double>(lower: Vector(x: 1, y: 2), upper: Vector(x: 3, y: 4)))
