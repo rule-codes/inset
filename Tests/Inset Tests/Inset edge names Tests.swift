@@ -21,7 +21,7 @@ extension `Inset edge names Tests` {
             changed.trailing = 40
             #expect(changed.lower == Vector(x: 20, y: 30))
             #expect(changed.upper == Vector(x: 40, y: 10))
-            #expect(original.top == -1 && original.trailing == -4)
+            #expect(original.top == -1 && original.leading == 2 && original.trailing == -4)
             #expect(-original == Inset(top: 1, leading: -2, bottom: -3, trailing: 4))
         }
 
