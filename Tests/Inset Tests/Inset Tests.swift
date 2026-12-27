@@ -43,6 +43,13 @@ extension `Inset Tests` {
         }
 
         @Test
+        func `Every axis inside an inset selects its own amounts`() {
+            let inset = Inset(x: (1, 2), y: (3, 4), z: (5, 6))
+            #expect(Finite.Ordinal<3>.allCases.map { inset[$0].lower } == [1, 3, 5])
+            #expect(Finite.Ordinal<3>.allCases.map { inset[$0].upper } == [2, 4, 6])
+        }
+
+        @Test
         func `Zero dimensions never access a component`() {
             let inset = Inset<0, Int>(all: -1)
             #expect(inset == .zero)

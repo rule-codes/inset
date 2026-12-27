@@ -1,4 +1,4 @@
-public import Ordinal
+public import Finite
 public import Vector
 
 public struct Inset<let N: Int, Scalar> {
@@ -17,16 +17,11 @@ public struct Inset<let N: Int, Scalar> {
 extension Inset {
     public var reversed: Self { Self(lower: upper, upper: lower) }
 
+    @inlinable
     public func map<Result, Failure: Swift.Error>(
         _ transform: (Scalar) throws(Failure) -> Result
     ) throws(Failure) -> Inset<N, Result> {
-        let lower: InlineArray<N, Result> = try InlineArray { (axis: Int) throws(Failure) in
-            try transform(self.lower.components[axis])
-        }
-        let upper: InlineArray<N, Result> = try InlineArray { (axis: Int) throws(Failure) in
-            try transform(self.upper.components[axis])
-        }
-        return Inset<N, Result>(lower: Vector(lower), upper: Vector(upper))
+        Inset<N, Result>(lower: try lower.map(transform), upper: try upper.map(transform))
     }
 }
 
@@ -65,15 +60,17 @@ extension Inset {
 }
 
 extension Inset where Scalar: SignedNumeric {
+    @inlinable
     public static prefix func - (value: Self) -> Self {
-        value.map { -$0 }
+        Self(lower: -value.lower, upper: -value.upper)
     }
 }
 
 extension Inset {
 
-    public subscript(axis: Ordinal) -> (lower: Scalar, upper: Scalar) {
-        (lower.components[axis], upper.components[axis])
+    @inlinable
+    public subscript(axis: Finite.Ordinal<N>) -> (lower: Scalar, upper: Scalar) {
+        (lower[axis], upper[axis])
     }
 }
 
