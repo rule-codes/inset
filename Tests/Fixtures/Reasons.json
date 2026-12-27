@@ -1,0 +1,65 @@
+[
+  {
+    "place": "Sources/Inset/Inset.swift + call",
+    "digest": "d29de7ad43d2479d-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of +, which can neither throw nor return nothing. It stops where a component of the sum `lhs.lower + rhs.lower` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift + call",
+    "digest": "a656e597e2f22bb3-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of +, which can neither throw nor return nothing. It stops where a component of the sum `lhs.upper + rhs.upper` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift - call",
+    "digest": "4356d670a531294a-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of -, which can neither throw nor return nothing. It stops where a component of the difference `lhs.lower - rhs.lower` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift - call",
+    "digest": "663e1d2c443df493-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of -, which can neither throw nor return nothing. It stops where a component of the difference `lhs.upper - rhs.upper` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift total call",
+    "digest": "70f75c4824f51775-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "The sum is the one AdditiveArithmetic asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where the amounts of an axis together do not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift - call",
+    "digest": "08c8c8fa9880cf9a-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "The negation is the one SignedNumeric asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops for the smallest value of a signed integer, here in value.lower, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift - call",
+    "digest": "f10f0dfa854c7bf4-9faabd2634407472",
+    "claim": "precondition",
+    "reason": "The negation is the one SignedNumeric asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops for the smallest value of a signed integer, here in value.upper, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift horizontal arithmetic",
+    "digest": "9e6c51737d0b8730-391e6728e0725ed5",
+    "claim": "precondition",
+    "reason": "The sum is the one AdditiveArithmetic asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where `lower[0] + upper[0]` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Inset/Inset.swift vertical arithmetic",
+    "digest": "805d0c0e9b7305c3-391e6728e0725ed5",
+    "claim": "precondition",
+    "reason": "The sum is the one AdditiveArithmetic asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where `lower[1] + upper[1]` does not fit an integer scalar, and never for a floating-point scalar. Inset overflow Tests hold the first value that stops.",
+    "writer": 9686
+  }
+]

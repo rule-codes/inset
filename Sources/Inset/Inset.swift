@@ -136,6 +136,9 @@ extension Inset where N == 2 {
 }
 
 extension Inset where N == 2, Scalar: AdditiveArithmetic {
-    public var horizontal: Scalar { total[0] }
-    public var vertical: Scalar { total[1] }
+    @inlinable
+    public var horizontal: Scalar { lower[0] + upper[0] }
+
+    @inlinable
+    public var vertical: Scalar { lower[1] + upper[1] }
 }
