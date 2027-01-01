@@ -1,4 +1,5 @@
 import Inset
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite struct `Inset overflow Tests` {
@@ -15,7 +16,7 @@ import Testing
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A sum stops at either boundary`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Inset<1, Int8>(lower: 127, upper: 0) + Inset(all: 1) == .zero)
@@ -25,7 +26,7 @@ import Testing
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A difference stops at either boundary`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Inset<1, Int8>(lower: -128, upper: 0) - Inset(all: 1) == .zero)
@@ -35,7 +36,7 @@ import Testing
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A total stops where both boundaries together do not fit`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Inset<1, Int8>(lower: 127, upper: 1).total == .zero)
@@ -48,7 +49,7 @@ import Testing
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A negation stops at either boundary`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(-Inset<1, Int8>(lower: -128, upper: 0) == .zero)
